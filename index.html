@@ -1,0 +1,168 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>معصرة الزاوية | زيت الزيتون</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Tahoma,Arial;background:#f7f5ed;color:#243629}
+header{background:#173b2b;color:white;padding:17px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:5}
+.logo{font-size:22px;font-weight:bold;color:#e0c27a}
+header button,.btn{background:#c9a85c;color:#173b2b;border:0;padding:11px 18px;border-radius:25px;font-weight:bold;cursor:pointer}
+.hero{padding:75px 8%;background:linear-gradient(90deg,#10291fdf,#173b2b99),url('https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?auto=format&fit=crop&w=1400&q=85') center/cover;color:white;text-align:center}
+.hero h1{font-size:40px;margin:10px}
+.hero p{font-size:17px;line-height:2}
+section{padding:45px 6%;text-align:center}
+h2{color:#173b2b;font-size:28px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:1000px;margin:25px auto}
+.card{background:white;border-radius:18px;padding:20px;box-shadow:0 5px 20px #0001}
+.bottle{font-size:65px;background:#eee9d8;padding:20px;border-radius:15px}
+.card h3{color:#173b2b}
+.price{color:#9a7835;font-weight:bold}
+.card button{background:#173b2b;color:white;border:0;padding:12px 20px;border-radius:20px;cursor:pointer}
+.about{background:#e9eadc;line-height:2}
+footer{background:#10291f;color:white;text-align:center;padding:25px}
+#cart{display:none;position:fixed;inset:0;background:#0008;z-index:10;overflow:auto}
+.cartbox{background:white;max-width:450px;margin:35px auto;padding:22px;border-radius:18px}
+.cartbox input,.cartbox textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:9px}
+.cartbox button{padding:12px;border:0;border-radius:9px;cursor:pointer}
+.send{background:#168b50;color:white;width:100%;font-weight:bold}
+.close{background:#eee;float:left}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🫒 معصرة الزاوية</div>
+<button onclick="openCart()">السلة 🛒 (<span id="count">0</span>)</button>
+</header>
+
+<div class="hero">
+<h1>معصرة الزاوية</h1>
+<p>من خيرات الزيتون إلى مائدتكم<br>جودة وعناية في كل قطرة</p>
+<a href="#products" class="btn" style="text-decoration:none">اكتشف منتجاتنا</a>
+</div>
+
+<section id="products">
+<h2>منتجاتنا</h2>
+<p>اختر الكمية المناسبة لك وأرسل طلبك</p>
+<div class="products">
+
+<div class="card">
+<div class="bottle">🫒</div>
+<h3>زيت الزيتون - 1 لتر</h3>
+<p>عبوة لتر واحد</p>
+<div class="price">الثمن عند الطلب</div><br>
+<button onclick="add(1)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<div class="bottle">🫒</div>
+<h3>زيت الزيتون - 2 لتر</h3>
+<p>عبوة لترين</p>
+<div class="price">الثمن عند الطلب</div><br>
+<button onclick="add(2)">أضف إلى السلة</button>
+</div>
+
+<div class="card">
+<div class="bottle">🫒</div>
+<h3>زيت الزيتون - 5 لترات</h3>
+<p>عبوة خمسة لترات</p>
+<div class="price">الثمن عند الطلب</div><br>
+<button onclick="add(3)">أضف إلى السلة</button>
+</div>
+
+</div>
+</section>
+
+<section class="about">
+<h2>عن معصرة الزاوية</h2>
+<p>مرحباً بكم في معصرة الزاوية، المتخصصة في عصر وتقطير الزيتون بالطريقة التقليدية.</p>
+<p>نسعى لتقديم تجربة سهلة لزبائننا، من اختيار المنتجات إلى إرسال الطلب.</p>
+</section>
+
+<section>
+<h2>اطلب زيت الزيتون الآن</h2>
+<p>اختر منتجاتك وأرسل طلبك مباشرة إلى المعصرة عبر واتساب.</p>
+<button class="btn" onclick="openCart()">اطلب الآن</button>
+</section>
+
+<footer>
+<p>معصرة الزاوية 🫒</p>
+<p>© 2026 جميع الحقوق محفوظة</p>
+</footer>
+
+<div id="cart">
+<div class="cartbox">
+<button class="close" onclick="closeCart()">إغلاق ✕</button>
+<h2>سلة المشتريات</h2>
+<div id="items">السلة فارغة</div>
+<hr>
+<h3>معلومات الزبون</h3>
+<form onsubmit="sendOrder(event)">
+<input id="name" placeholder="الاسم الكامل" required>
+<input id="phone" placeholder="رقم هاتفك" required>
+<input id="address" placeholder="المدينة والعنوان" required>
+<textarea id="note" placeholder="ملاحظات إضافية"></textarea>
+<button class="send" type="submit">إرسال الطلب عبر واتساب</button>
+</form>
+</div>
+</div>
+
+<script>
+let cart={};
+const products={
+1:"زيت الزيتون - 1 لتر",
+2:"زيت الزيتون - 2 لتر",
+3:"زيت الزيتون - 5 لترات"
+};
+
+function add(id){
+cart[id]=(cart[id]||0)+1;
+update();
+}
+function update(){
+let total=0,html="";
+for(let id in cart){
+total+=cart[id];
+html+=`<p>${products[id]} × ${cart[id]}
+<button onclick="change(${id},-1)">−</button>
+<button onclick="change(${id},1)">+</button></p>`;
+}
+document.getElementById("count").textContent=total;
+document.getElementById("items").innerHTML=html||"السلة فارغة";
+}
+function change(id,n){
+cart[id]+=n;
+if(cart[id]<=0)delete cart[id];
+update();
+}
+function openCart(){
+document.getElementById("cart").style.display="block";
+}
+function closeCart(){
+document.getElementById("cart").style.display="none";
+}
+function sendOrder(e){
+e.preventDefault();
+if(!Object.keys(cart).length){
+alert("أضف منتجاً إلى السلة أولاً");
+return;
+}
+let msg="طلب جديد من معصرة الزاوية%0A";
+msg+="الاسم: "+encodeURIComponent(document.getElementById("name").value)+"%0A";
+msg+="هاتف الزبون: "+encodeURIComponent(document.getElementById("phone").value)+"%0A";
+msg+="العنوان: "+encodeURIComponent(document.getElementById("address").value)+"%0A";
+msg+="المنتجات:%0A";
+for(let id in cart){
+msg+=encodeURIComponent(products[id]+" × "+cart[id])+"%0A";
+}
+msg+="ملاحظات: "+encodeURIComponent(document.getElementById("note").value);
+window.open("https://wa.me/212719403218?text="+msg,"_blank");
+}
+update();
+</script>
+</body>
+</html>
