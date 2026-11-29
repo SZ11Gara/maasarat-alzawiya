@@ -184,7 +184,6 @@ products.forEach(p=>{
 const image=p.image
 ? `<img class="product-img" src="${p.image}" alt="${safe(p.name)}">`
 : `<div class="placeholder">🫒</div>`;
-
 const price=Number(p.price)>0
 ? `${Number(p.price)} درهم`
 : "الثمن عند الطلب";
@@ -213,7 +212,6 @@ update();
 
 function update(){
 let total=0,html="",sum=0;
-
 for(let id in cart){
 const p=products.find(x=>String(x.id)===String(id));
 if(!p)continue;
@@ -230,7 +228,6 @@ html+=`
 <button onclick="change(${Number(p.id)},1)">+</button>
 </div>`;
 }
-
 document.getElementById("count").textContent=total;
 document.getElementById("items").innerHTML=html||"السلة فارغة";
 
@@ -250,7 +247,6 @@ document.getElementById("cart").style.display="none";
 
 function sendOrder(e){
 e.preventDefault();
-
 if(!Object.keys(cart).length){
 alert("أضف منتجاً إلى السلة أولاً");
 return;
@@ -267,7 +263,6 @@ if(p)msg+=p.name+" - "+p.size+" × "+cart[id]+"\n";
 }
 
 msg+="ملاحظات: "+document.getElementById("note").value;
-
 window.open(
 "https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(msg),
 "_blank"
@@ -287,7 +282,6 @@ if(!isOwner){
 document.getElementById("loginError").textContent="هذا الجهاز ليس جهاز الإدارة المعتمد.";
 return;
 }
-
 if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
 closeLogin();
 openAdmin();
@@ -315,7 +309,6 @@ if(!products.length){
 box.innerHTML="لا توجد منتجات.";
 return;
 }
-
 products.forEach(p=>{
 box.innerHTML+=`
 <div class="admin-product">
@@ -339,6 +332,7 @@ this.value="";
 return;
 }
 
+const input=this;
 const reader=new FileReader();
 
 reader.onload=()=>{
@@ -347,7 +341,6 @@ const img=new Image();
 img.onload=()=>{
 const canvas=document.createElement("canvas");
 const scale=Math.min(1,1200/Math.max(img.width,img.height));
-
 canvas.width=Math.round(img.width*scale);
 canvas.height=Math.round(img.height*scale);
 
@@ -364,12 +357,11 @@ data=canvas.toDataURL("image/jpeg",quality);
 
 if(data.length>700000){
 alert("الصورة ما زالت كبيرة. اختر صورة أصغر.");
-this.value="";
+input.value="";
 return;
 }
 
 selectedImage=data;
-
 document.getElementById("imagePreview").innerHTML=
 `<img src="${selectedImage}" style="width:120px;height:120px;object-fit:cover;border-radius:12px">`;
 };
@@ -387,7 +379,6 @@ if(!isOwner){
 alert("لا تملك صلاحية الإدارة على هذا الجهاز.");
 return;
 }
-
 const name=document.getElementById("pName").value.trim();
 const size=document.getElementById("pSize").value.trim();
 const price=document.getElementById("pPrice").value;
@@ -409,7 +400,6 @@ return;
 
 try{
 setStatus("جاري حفظ المنتج...");
-
 if(editingId!==null){
 const p=products.find(x=>String(x.id)===String(editingId));
 if(!p)return;
@@ -440,7 +430,6 @@ await db.collection("products").doc(String(id)).set(fresh);
 
 resetForm();
 setStatus("تم حفظ المنتج ومزامنته بنجاح.");
-
 }catch(error){
 console.error(error);
 setStatus("تعذر الحفظ في قاعدة البيانات.");
@@ -453,14 +442,12 @@ const p=products.find(x=>String(x.id)===String(id));
 if(!p)return;
 
 editingId=id;
-
 document.getElementById("pName").value=p.name;
 document.getElementById("pSize").value=p.size;
 document.getElementById("pPrice").value=p.price;
 
 selectedImage="";
 document.getElementById("pImage").value="";
-
 document.getElementById("imagePreview").innerHTML=p.image
 ? `<img src="${p.image}" style="width:120px;height:120px;object-fit:cover;border-radius:12px">`
 : "";
@@ -471,17 +458,14 @@ document.getElementById("pName").scrollIntoView({behavior:"smooth"});
 
 async function deleteProduct(id){
 if(!isOwner)return;
-
 if(!confirm("هل تريد حذف هذا المنتج؟"))return;
 
 try{
 await db.collection("products").doc(String(id)).delete();
-
 delete cart[id];
 update();
 resetForm();
 setStatus("تم حذف المنتج.");
-
 }catch(error){
 alert("تعذر حذف المنتج: "+error.message);
 }
@@ -490,7 +474,6 @@ alert("تعذر حذف المنتج: "+error.message);
 function resetForm(){
 editingId=null;
 selectedImage="";
-
 document.getElementById("pName").value="";
 document.getElementById("pSize").value="";
 document.getElementById("pPrice").value="";
@@ -504,7 +487,7 @@ async function startFirebase(){
 try{
 
 firebase.initializeApp({
-apiKey: "AIzaSyDV0_H8jio1sBaiilWDIiSwV5xYgMkP3pA"
+apiKey: "AIzaSyDV0_H8jio1sBaiilWDIiSwV5xYgMkP3pA",
 authDomain:"maasarat-alzawiya.firebaseapp.com",
 projectId:"maasarat-alzawiya",
 storageBucket:"maasarat-alzawiya.firebasestorage.app",
@@ -538,7 +521,6 @@ firstProducts=oldProducts;
 }catch(e){}
 
 const batch=db.batch();
-
 firstProducts.forEach((p,index)=>{
 const product={
 ...p,
@@ -561,7 +543,6 @@ products=snapshot.docs
 .sort((a,b)=>Number(a.id)-Number(b.id));
 
 productsReady=true;
-
 renderProducts();
 renderAdmin();
 update();
@@ -591,7 +572,6 @@ document.getElementById("productList").innerHTML=
 update();
 startFirebase();
 </script>
-
 </body>
 </html>
 
