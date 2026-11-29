@@ -5,7 +5,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>معصرة الزاوية | زيت الزيتون</title>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Tahoma,Arial;background:#f7f5ed;color:#243629}
@@ -29,9 +28,7 @@ h2{color:#173b2b;font-size:27px}
 footer{background:#10291f;color:white;text-align:center;padding:25px}
 #cart,#admin,#login{display:none;position:fixed;inset:0;background:#0009;z-index:20;overflow:auto;padding:15px}
 .cartbox,.adminbox{background:white;max-width:550px;margin:25px auto;padding:22px;border-radius:18px}
-.cartbox input,.cartbox textarea,.adminbox input,.adminbox textarea{
-width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-family:inherit
-}
+.cartbox input,.cartbox textarea,.adminbox input,.adminbox textarea{width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;font-family:inherit}
 .cartbox button,.adminbox button{padding:11px 15px;border:0;border-radius:9px;margin:3px}
 .send{background:#168b50;color:white;width:100%;font-weight:bold}
 .close{background:#eee;float:left}
@@ -42,9 +39,9 @@ width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;fon
 .admin-product .delete{background:#b83b35}
 .map-btn{display:inline-block;background:#173b2b;color:white;padding:14px 22px;border-radius:25px;text-decoration:none;margin-top:10px}
 .actions{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+#status{font-size:13px;text-align:center;padding:8px;background:#e9eadc;color:#173b2b}
 </style>
 </head>
-
 <body>
 
 <header>
@@ -55,6 +52,8 @@ width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;fon
 </div>
 </header>
 
+<div id="status">جاري الاتصال بقاعدة البيانات...</div>
+
 <div class="hero">
 <h1>معصرة الزاوية</h1>
 <p>من خيرات الزيتون إلى مائدتكم<br>جودة وعناية في كل قطرة</p>
@@ -64,7 +63,7 @@ width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;fon
 <section id="products">
 <h2>منتجاتنا 🫒</h2>
 <p>اختر المنتج والكمية المناسبة لك</p>
-<div class="products" id="productList"></div>
+<div class="products" id="productList"><p>جاري تحميل المنتجات...</p></div>
 </section>
 
 <section class="about">
@@ -76,10 +75,7 @@ width:100%;padding:13px;margin:7px 0;border:1px solid #ddd;border-radius:9px;fon
 <section>
 <h2>موقع المعصرة 📍</h2>
 <p>يمكنكم زيارة المعصرة مباشرة باستعمال خرائط Google.</p>
-<a class="map-btn" target="_blank"
-href="https://www.google.com/maps/dir/?api=1&destination=34.230285,-3.336591">
-📍 احصل على الاتجاهات
-</a>
+<a class="map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=34.230285,-3.336591">📍 احصل على الاتجاهات</a>
 </section>
 
 <section>
@@ -93,7 +89,6 @@ href="https://www.google.com/maps/dir/?api=1&destination=34.230285,-3.336591">
 <p>© 2026 جميع الحقوق محفوظة</p>
 </footer>
 
-<!-- سلة المشتريات -->
 <div id="cart">
 <div class="cartbox">
 <button class="close" onclick="closeCart()">إغلاق ✕</button>
@@ -111,7 +106,6 @@ href="https://www.google.com/maps/dir/?api=1&destination=34.230285,-3.336591">
 </div>
 </div>
 
-<!-- تسجيل دخول الإدارة -->
 <div id="login">
 <div class="cartbox">
 <button class="close" onclick="closeLogin()">إغلاق ✕</button>
@@ -122,64 +116,61 @@ href="https://www.google.com/maps/dir/?api=1&destination=34.230285,-3.336591">
 </div>
 </div>
 
-<!-- لوحة التحكم -->
 <div id="admin">
 <div class="adminbox">
 <button class="close" onclick="closeAdmin()">إغلاق ✕</button>
 <h2>⚙️ لوحة تحكم المعصرة</h2>
 <p>إدارة المنتجات والأسعار والصور</p>
-
 <hr>
 <h3 id="formTitle">➕ إضافة منتج جديد</h3>
-
 <input id="pName" placeholder="اسم المنتج">
 <input id="pSize" placeholder="الحجم مثال: 1 لتر">
 <input id="pPrice" type="number" min="0" placeholder="السعر بالدرهم">
 <label>صورة المنتج من هاتفك:</label>
 <input id="pImage" type="file" accept="image/*">
 <div id="imagePreview"></div>
-
 <button class="send" onclick="saveProduct()">حفظ المنتج</button>
 <button onclick="resetForm()" style="background:#eee;width:100%">إلغاء التعديل</button>
-
 <hr>
 <h3>📦 المنتجات الحالية</h3>
 <div id="adminProducts"></div>
 </div>
 </div>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+
 <script>
-// رقم واتساب التجريبي
 const WHATSAPP = "212621133640";
-
-// غيّر الرمز السري هنا
 const ADMIN_PASSWORD = "1234";
+const OWNER_UID = "apK5pgPxgQTNab3XPGtQ25cLw8U2";
 
-// المنتجات الأولية
 const DEFAULT_PRODUCTS = [
 {id:1,name:"زيت الزيتون",size:"1 لتر",price:0,image:""},
 {id:2,name:"زيت الزيتون",size:"2 لتر",price:0,image:""},
 {id:3,name:"زيت الزيتون",size:"5 لترات",price:0,image:""}
 ];
 
-let products = JSON.parse(localStorage.getItem("zawiya_products") || "null") || DEFAULT_PRODUCTS;
+let products = [];
 let cart = {};
 let editingId = null;
 let selectedImage = "";
+let db = null;
+let currentUser = null;
+let isOwner = false;
+let productsReady = false;
 
-// حفظ المنتجات
-function saveData(){
-localStorage.setItem("zawiya_products",JSON.stringify(products));
+function setStatus(message){
+document.getElementById("status").textContent=message;
 }
 
-// حماية النصوص المعروضة
 function safe(value){
-return String(value).replace(/[&<>"']/g,c=>({
+return String(value ?? "").replace(/[&<>"']/g,c=>({
 "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
 }[c]));
 }
 
-// عرض المنتجات للزبائن
 function renderProducts(){
 const list=document.getElementById("productList");
 list.innerHTML="";
@@ -195,7 +186,7 @@ const image=p.image
 : `<div class="placeholder">🫒</div>`;
 
 const price=Number(p.price)>0
-? `${p.price} درهم`
+? `${Number(p.price)} درهم`
 : "الثمن عند الطلب";
 
 list.innerHTML+=`
@@ -204,12 +195,11 @@ ${image}
 <h3>${safe(p.name)}</h3>
 <p>${safe(p.size)}</p>
 <div class="price">${price}</div><br>
-<button onclick="add(${p.id})">أضف إلى السلة 🛒</button>
+<button onclick="add(${Number(p.id)})">أضف إلى السلة 🛒</button>
 </div>`;
 });
 }
 
-// السلة
 function add(id){
 cart[id]=(cart[id]||0)+1;
 update();
@@ -222,11 +212,10 @@ update();
 }
 
 function update(){
-let total=0,html="";
-let sum=0;
+let total=0,html="",sum=0;
 
 for(let id in cart){
-const p=products.find(x=>x.id==id);
+const p=products.find(x=>String(x.id)===String(id));
 if(!p)continue;
 
 total+=cart[id];
@@ -237,8 +226,8 @@ html+=`
 <strong>${safe(p.name)} - ${safe(p.size)}</strong>
 <p>الكمية: ${cart[id]}</p>
 <p>${Number(p.price)>0?Number(p.price)*cart[id]+" درهم":"الثمن عند الطلب"}</p>
-<button onclick="change(${id},-1)">−</button>
-<button onclick="change(${id},1)">+</button>
+<button onclick="change(${Number(p.id)},-1)">−</button>
+<button onclick="change(${Number(p.id)},1)">+</button>
 </div>`;
 }
 
@@ -254,11 +243,11 @@ document.getElementById("items").innerHTML+=
 function openCart(){
 document.getElementById("cart").style.display="block";
 }
+
 function closeCart(){
 document.getElementById("cart").style.display="none";
 }
 
-// إرسال الطلب
 function sendOrder(e){
 e.preventDefault();
 
@@ -270,14 +259,11 @@ return;
 let msg="طلب جديد من معصرة الزاوية\n";
 msg+="الاسم: "+document.getElementById("name").value+"\n";
 msg+="هاتف الزبون: "+document.getElementById("phone").value+"\n";
-msg+="العنوان: "+document.getElementById("address").value+"\n";
-msg+="المنتجات:\n";
+msg+="العنوان: "+document.getElementById("address").value+"\nالمنتجات:\n";
 
 for(let id in cart){
-const p=products.find(x=>x.id==id);
-if(p){
-msg+=p.name+" - "+p.size+" × "+cart[id]+"\n";
-}
+const p=products.find(x=>String(x.id)===String(id));
+if(p)msg+=p.name+" - "+p.size+" × "+cart[id]+"\n";
 }
 
 msg+="ملاحظات: "+document.getElementById("note").value;
@@ -288,15 +274,20 @@ window.open(
 );
 }
 
-// تسجيل الدخول
 function openLogin(){
 document.getElementById("login").style.display="block";
 }
+
 function closeLogin(){
 document.getElementById("login").style.display="none";
 }
 
 function checkLogin(){
+if(!isOwner){
+document.getElementById("loginError").textContent="هذا الجهاز ليس جهاز الإدارة المعتمد.";
+return;
+}
+
 if(document.getElementById("adminPassword").value===ADMIN_PASSWORD){
 closeLogin();
 openAdmin();
@@ -306,11 +297,11 @@ document.getElementById("loginError").textContent="رمز الدخول غير ص
 }
 }
 
-// لوحة الإدارة
 function openAdmin(){
 document.getElementById("admin").style.display="block";
 renderAdmin();
 }
+
 function closeAdmin(){
 document.getElementById("admin").style.display="none";
 resetForm();
@@ -331,39 +322,72 @@ box.innerHTML+=`
 ${p.image?`<img src="${p.image}" alt="">`:"🫒"}
 <strong>${safe(p.name)}</strong>
 <p>${safe(p.size)} | ${Number(p.price)>0?p.price+" درهم":"الثمن عند الطلب"}</p>
-<button onclick="editProduct(${p.id})">✏️ تعديل</button>
-<button class="delete" onclick="deleteProduct(${p.id})">🗑️ حذف</button>
+<button onclick="editProduct(${Number(p.id)})">✏️ تعديل</button>
+<button class="delete" onclick="deleteProduct(${Number(p.id)})">🗑️ حذف</button>
 </div>`;
 });
 }
 
-// معاينة الصورة
+// ضغط الصور لتناسب حجم Firestore
 document.getElementById("pImage").addEventListener("change",function(e){
 const file=e.target.files[0];
 if(!file)return;
 
 if(!file.type.startsWith("image/")){
 alert("اختر صورة صحيحة");
-return;
-}
-
-if(file.size>1500000){
-alert("الصورة كبيرة جداً. اختر صورة أقل من 1.5 ميغابايت.");
 this.value="";
 return;
 }
 
 const reader=new FileReader();
-reader.onload=function(){
-selectedImage=reader.result;
+
+reader.onload=()=>{
+const img=new Image();
+
+img.onload=()=>{
+const canvas=document.createElement("canvas");
+const scale=Math.min(1,1200/Math.max(img.width,img.height));
+
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+
+const ctx=canvas.getContext("2d");
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+let quality=0.72;
+let data=canvas.toDataURL("image/jpeg",quality);
+
+while(data.length>560000 && quality>0.35){
+quality-=0.08;
+data=canvas.toDataURL("image/jpeg",quality);
+}
+
+if(data.length>700000){
+alert("الصورة ما زالت كبيرة. اختر صورة أصغر.");
+this.value="";
+return;
+}
+
+selectedImage=data;
+
 document.getElementById("imagePreview").innerHTML=
 `<img src="${selectedImage}" style="width:120px;height:120px;object-fit:cover;border-radius:12px">`;
 };
+
+img.onerror=()=>alert("تعذر قراءة الصورة.");
+img.src=reader.result;
+};
+
 reader.readAsDataURL(file);
 });
 
-// إضافة وتعديل منتج
-function saveProduct(){
+// حفظ المنتج في Firebase
+async function saveProduct(){
+if(!isOwner){
+alert("لا تملك صلاحية الإدارة على هذا الجهاز.");
+return;
+}
+
 const name=document.getElementById("pName").value.trim();
 const size=document.getElementById("pSize").value.trim();
 const price=document.getElementById("pPrice").value;
@@ -373,45 +397,67 @@ alert("يرجى إدخال اسم المنتج والحجم والسعر");
 return;
 }
 
-if(Number(price)<0){
+if(Number(price)<0||!Number.isFinite(Number(price))){
 alert("السعر غير صحيح");
 return;
 }
 
-if(editingId!==null){
-const p=products.find(x=>x.id===editingId);
-if(p){
-p.name=name;
-p.size=size;
-p.price=Number(price);
-if(selectedImage)p.image=selectedImage;
+if(!productsReady){
+alert("انتظر تحميل المنتجات ثم حاول مجدداً.");
+return;
 }
+
+try{
+setStatus("جاري حفظ المنتج...");
+
+if(editingId!==null){
+const p=products.find(x=>String(x.id)===String(editingId));
+if(!p)return;
+
+const updated={
+...p,
+name,
+size,
+price:Number(price),
+image:selectedImage||p.image||""
+};
+
+await db.collection("products").doc(String(p.id)).set(updated);
+
 }else{
-products.push({
-id:Date.now(),
-name:name,
-size:size,
+const id=Date.now();
+
+const fresh={
+id,
+name,
+size,
 price:Number(price),
 image:selectedImage
-});
+};
+
+await db.collection("products").doc(String(id)).set(fresh);
 }
 
-saveData();
-renderProducts();
-renderAdmin();
 resetForm();
-alert("تم حفظ المنتج بنجاح ✅");
+setStatus("تم حفظ المنتج ومزامنته بنجاح.");
+
+}catch(error){
+console.error(error);
+setStatus("تعذر الحفظ في قاعدة البيانات.");
+alert("حدث خطأ أثناء الحفظ: "+error.message);
+}
 }
 
-// تعديل
 function editProduct(id){
-const p=products.find(x=>x.id===id);
+const p=products.find(x=>String(x.id)===String(id));
 if(!p)return;
 
 editingId=id;
+
 document.getElementById("pName").value=p.name;
 document.getElementById("pSize").value=p.size;
 document.getElementById("pPrice").value=p.price;
+
 selectedImage="";
 document.getElementById("pImage").value="";
 
@@ -423,24 +469,28 @@ document.getElementById("formTitle").textContent="✏️ تعديل المنتج
 document.getElementById("pName").scrollIntoView({behavior:"smooth"});
 }
 
-// حذف
-function deleteProduct(id){
+async function deleteProduct(id){
+if(!isOwner)return;
+
 if(!confirm("هل تريد حذف هذا المنتج؟"))return;
 
-products=products.filter(p=>p.id!==id);
-delete cart[id];
+try{
+await db.collection("products").doc(String(id)).delete();
 
-saveData();
-renderProducts();
-renderAdmin();
+delete cart[id];
 update();
 resetForm();
+setStatus("تم حذف المنتج.");
+
+}catch(error){
+alert("تعذر حذف المنتج: "+error.message);
+}
 }
 
-// إعادة النموذج
 function resetForm(){
 editingId=null;
 selectedImage="";
+
 document.getElementById("pName").value="";
 document.getElementById("pSize").value="";
 document.getElementById("pPrice").value="";
@@ -449,32 +499,99 @@ document.getElementById("imagePreview").innerHTML="";
 document.getElementById("formTitle").textContent="➕ إضافة منتج جديد";
 }
 
-// تشغيل الموقع
-renderProducts();
-update();
-</script>
+// الاتصال بFirebase
+async function startFirebase(){
+try{
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
-
-<script>
-const app = firebase.initializeApp({
-  apiKey: "AIzaSyDV0_H8jio1sBaiilWDIiSwV5xYgMkP3pA",
-  authDomain: "maasarat-alzawiya.firebaseapp.com",
-  projectId: "maasarat-alzawiya",
-  storageBucket: "maasarat-alzawiya.firebasestorage.app",
-  messagingSenderId: "329408152122",
-  appId: "1:329408152122:web:ef979683d96d8d0257eb03"
+firebase.initializeApp({
+apiKey:"AIzaSyDV0_H8jio1sBaiilWDIiSWv5xYgMkP3pA",
+authDomain:"maasarat-alzawiya.firebaseapp.com",
+projectId:"maasarat-alzawiya",
+storageBucket:"maasarat-alzawiya.firebasestorage.app",
+messagingSenderId:"329408152122",
+appId:"1:329408152122:web:ef979683d96d8d0257eb03"
 });
 
-firebase.auth().signInAnonymously()
-.then(user => {
-  document.body.insertAdjacentHTML("beforeend",
-    "<div style='padding:15px;background:#e9eadc;direction:ltr;word-break:break-all'>Admin UID: "+user.user.uid+"</div>"
-  );
-})
-.catch(error => alert(error.message));
+db=firebase.firestore();
+
+const credential=await firebase.auth().signInAnonymously();
+currentUser=credential.user;
+isOwner=currentUser.uid===OWNER_UID;
+
+if(isOwner){
+setStatus("اتصال ناجح — جهاز الإدارة معتمد.");
+}else{
+setStatus("متصل — وضع مشاهدة المنتجات.");
+}
+
+const initial=await db.collection("products").get();
+
+if(initial.empty && isOwner){
+
+let firstProducts=DEFAULT_PRODUCTS;
+
+try{
+const oldProducts=JSON.parse(localStorage.getItem("zawiya_products") || "null");
+if(Array.isArray(oldProducts) && oldProducts.length){
+firstProducts=oldProducts;
+}
+}catch(e){}
+
+const batch=db.batch();
+
+firstProducts.forEach((p,index)=>{
+const product={
+...p,
+id:Number(p.id)||Date.now()+index
+};
+
+batch.set(
+db.collection("products").doc(String(product.id)),
+product
+);
+});
+
+await batch.commit();
+}
+
+db.collection("products").onSnapshot(snapshot=>{
+
+products=snapshot.docs
+.map(doc=>doc.data())
+.sort((a,b)=>Number(a.id)-Number(b.id));
+
+productsReady=true;
+
+renderProducts();
+renderAdmin();
+update();
+
+if(isOwner){
+setStatus("متصل بقاعدة البيانات — يمكنك إدارة المنتجات.");
+}else{
+setStatus("المنتجات محدثة مباشرة من المعصرة.");
+}
+
+},error=>{
+console.error(error);
+setStatus("تعذر تحميل المنتجات: "+error.message);
+});
+
+}catch(error){
+
+console.error(error);
+setStatus("فشل الاتصال بFirebase: "+error.message);
+
+document.getElementById("productList").innerHTML=
+"<p>تعذر تحميل المنتجات. تحقق من اتصال الإنترنت وإعدادات Firebase.</p>";
+
+}
+}
+
+update();
+startFirebase();
 </script>
 
 </body>
 </html>
+
