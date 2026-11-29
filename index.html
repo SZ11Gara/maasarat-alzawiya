@@ -454,5 +454,27 @@ renderProducts();
 update();
 </script>
 
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+<script>
+const app = firebase.initializeApp({
+  apiKey: "AIzaSyDV0_H8jio1sBaiilWDIiSwV5xYgMkP3pA",
+  authDomain: "maasarat-alzawiya.firebaseapp.com",
+  projectId: "maasarat-alzawiya",
+  storageBucket: "maasarat-alzawiya.firebasestorage.app",
+  messagingSenderId: "329408152122",
+  appId: "1:329408152122:web:ef979683d96d8d0257eb03"
+});
+
+firebase.auth().signInAnonymously()
+.then(user => {
+  document.body.insertAdjacentHTML("beforeend",
+    "<div style='padding:15px;background:#e9eadc;direction:ltr;word-break:break-all'>Admin UID: "+user.user.uid+"</div>"
+  );
+})
+.catch(error => alert(error.message));
+</script>
+
 </body>
 </html>
